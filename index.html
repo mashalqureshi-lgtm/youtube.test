@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Name</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0f0f;
+      --surface: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #e8e8e8;
+      --muted: #888;
+      --accent: #7c6aff;
+      --accent-hover: #9b8dff;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 80px 24px 120px;
+    }
+
+    /* — Hero — */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin-bottom: 48px;
+    }
+
+    .avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 2px solid var(--border);
+    }
+
+    .avatar-placeholder {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7c6aff 0%, #c084fc 100%);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -1px;
+    }
+
+    .hero-text h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-text p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    /* — Section — */
+    section { margin-bottom: 56px; }
+
+    h2 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    /* — Bio — */
+    .bio p {
+      color: var(--text);
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .bio p + p { margin-top: 14px; }
+
+    /* — Projects — */
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .project-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      background: #1f1f2e;
+    }
+
+    .project-info h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .project-info p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .project-tag {
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 100px;
+      background: #2a2a3a;
+      color: var(--accent-hover);
+      white-space: nowrap;
+    }
+
+    /* — Contact form — */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    input, textarea {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 11px 14px;
+      transition: border-color 0.15s;
+      resize: vertical;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea { min-height: 110px; }
+
+    button[type="submit"] {
+      align-self: flex-start;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 11px 24px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    button[type="submit"]:hover { background: var(--accent-hover); }
+    button[type="submit"]:active { transform: scale(0.97); }
+
+    .form-success {
+      display: none;
+      padding: 14px 18px;
+      background: #1a2a1a;
+      border: 1px solid #2a4a2a;
+      border-radius: 8px;
+      color: #6fcf97;
+      font-size: 0.9rem;
+    }
+
+    /* — Footer — */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer p { font-size: 0.8rem; color: var(--muted); }
+
+    .socials { display: flex; gap: 16px; }
+
+    .socials a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.15s;
+    }
+
+    .socials a:hover { color: var(--text); }
+
+    @media (max-width: 480px) {
+      .hero { flex-direction: column; align-items: flex-start; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="avatar-placeholder">O</div>
+    <div class="hero-text">
+      <h1>Oliur</h1>
+      <p>Designer & creator</p>
+    </div>
+  </div>
+
+  <!-- Bio -->
+  <section class="bio">
+    <h2>About</h2>
+    <p>
+      Hi! I'm a software engineer based in <strong>San Francisco</strong> with a passion for
+      building clean, fast, and useful products. I enjoy working across the full stack —
+      from designing APIs to crafting polished UIs.
+    </p>
+    <p>
+      When I'm not coding, you'll find me hiking, reading sci-fi, or tinkering with
+      side projects. Currently open to new opportunities.
+    </p>
+  </section>
+
+  <!-- Projects -->
+  <section>
+    <h2>Projects</h2>
+    <div class="projects-list">
+
+      <a class="project-card" href="#" target="_blank" rel="noopener">
+        <div class="project-info">
+          <h3>Project Alpha</h3>
+          <p>A blazing-fast markdown editor with live preview and export.</p>
+        </div>
+        <span class="project-tag">TypeScript</span>
+      </a>
+
+      <a class="project-card" href="#" target="_blank" rel="noopener">
+        <div class="project-info">
+          <h3>DataFlow CLI</h3>
+          <p>Command-line tool for transforming and piping JSON data streams.</p>
+        </div>
+        <span class="project-tag">Go</span>
+      </a>
+
+      <a class="project-card" href="#" target="_blank" rel="noopener">
+        <div class="project-info">
+          <h3>Palette UI</h3>
+          <p>Minimal component library for React with zero runtime dependencies.</p>
+        </div>
+        <span class="project-tag">React</span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section>
+    <h2>Contact</h2>
+    <form id="contactForm" novalidate>
+      <div class="field">
+        <label for="name">Name</label>
+        <input id="name" type="text" placeholder="Jane Smith" required>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="jane@example.com" required>
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="What's on your mind?" required></textarea>
+      </div>
+      <button type="submit">Send message</button>
+      <div class="form-success" id="formSuccess">
+        Thanks for reaching out — I'll get back to you soon!
+      </div>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Oliur</p>
+    <nav class="socials">
+      <a href="#" target="_blank" rel="noopener">GitHub</a>
+      <a href="#" target="_blank" rel="noopener">Twitter</a>
+      <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </footer>
+
+</main>
+
+<script>
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    if (!name || !email || !message) return;
+
+    // Replace this with your actual form submission logic (e.g. Formspree, EmailJS)
+    console.log('Form submitted:', { name, email, message });
+
+    this.reset();
+    const success = document.getElementById('formSuccess');
+    success.style.display = 'block';
+    setTimeout(() => { success.style.display = 'none'; }, 5000);
+  });
+</script>
+</body>
+</html>
